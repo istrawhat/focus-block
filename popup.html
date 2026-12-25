@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Focus Block</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/128.png" alt="" width="32" height="32">
+    <div>
+      <h1 id="status" aria-live="polite"></h1>
+      <p id="detail"></p>
+    </div>
+    <input type="checkbox" role="switch" id="power" aria-label="Focus Block on or off">
+  </header>
+
+  <div role="tablist" id="tabs">
+    <button role="tab" id="tab-focus" aria-controls="focus">Focus</button>
+    <button role="tab" id="tab-sites" aria-controls="sites">Sites</button>
+    <button role="tab" id="tab-lock" aria-controls="lock">Lock</button>
+    <button role="tab" id="tab-words" aria-controls="words">Words</button>
+    <button role="tab" id="tab-when" aria-controls="when">When</button>
+    <button role="tab" id="tab-stats" aria-controls="stats">Stats</button>
+  </div>
+
+  <main>
+    <section role="tabpanel" id="focus" aria-labelledby="tab-focus">
+      <div id="dial" class="dial" role="slider" tabindex="0" aria-label="Focus length" aria-valuemin="5" aria-valuemax="120"></div>
+      <p id="time"></p>
+      <div id="setup">
+        <div id="presets"></div>
+        <input id="task" type="text" maxlength="80" placeholder="What are you working on? (optional)" aria-label="What are you working on?" autocomplete="off">
+        <button id="start" class="primary"></button>
+        <p class="note" id="start-note"></p>
+      </div>
+      <div id="running" hidden>
+        <p id="running-task"></p>
+        <p class="note" id="ends"></p>
+      </div>
+    </section>
+
+    <section role="tabpanel" id="sites" aria-labelledby="tab-sites" hidden>
+      <form id="add">
+        <input id="site" type="text" placeholder="youtube.com" aria-label="Website address" autocomplete="off" spellcheck="false">
+        <button class="primary" value="sites">Block</button>
+        <button class="plain" id="allow" value="allowed">Allow</button>
+      </form>
+      <p id="error" role="alert" hidden></p>
+      <button id="current" class="plain" hidden></button>
+      <h2>Quick add</h2>
+      <div id="packs"></div>
+      <h2 id="blocked-title">Blocked</h2>
+      <ul id="blocked-list"></ul>
+      <h2 id="allowed-title">Always allowed</h2>
+      <ul id="allowed-list"></ul>
+    </section>
+
+    <section role="tabpanel" id="lock" aria-labelledby="tab-lock" hidden>
+      <div id="lock-sites">
+        <form id="add-lock">
+          <input id="lock-site" type="text" placeholder="reddit.com" aria-label="Website to lock" autocomplete="off" spellcheck="false">
+          <button class="primary">Lock</button>
+        </form>
+        <p id="lock-error" class="error" role="alert"></p>
+        <button id="lock-current" class="plain" hidden></button>
+        <p class="note">These sites ask for your password, even when Focus Block is switched off.</p>
+        <ul id="lock-list"></ul>
+        <button id="relock" class="plain" hidden>Lock again now</button>
+        <label id="duration">After unlocking, stay open for
+          <select id="unlock-minutes">
+            <option value="15">15 minutes</option>
+            <option value="60">1 hour</option>
+            <option value="0">Until Chrome closes</option>
+          </select>
+        </label>
+        <form id="manage">
+          <input id="manage-password" type="password" placeholder="Password" aria-label="Password" autocomplete="off">
+          <button class="plain">Edit locks</button>
+        </form>
+        <p id="manage-note" class="note" role="status"></p>
+      </div>
+      <form id="set-password">
+        <h2 id="password-title"></h2>
+        <input id="new-password" type="password" placeholder="New password" aria-label="New password" autocomplete="off">
+        <input id="repeat-password" type="password" placeholder="Same password again" aria-label="Repeat the new password" autocomplete="off">
+        <p id="password-error" class="error" role="alert"></p>
+        <button class="primary">Save password</button>
+        <p class="note">There is no way to recover a forgotten password.</p>
+      </form>
+    </section>
+
+    <section role="tabpanel" id="words" aria-labelledby="tab-words" hidden>
+      <form id="add-word">
+        <input id="word" type="text" maxlength="60" placeholder="Word or phrase" aria-label="Word or phrase to hide" autocomplete="off">
+        <button class="primary">Hide</button>
+      </form>
+      <p class="note" id="words-note">Posts containing these words disappear from Facebook, Instagram, YouTube, Reddit and X. Always on, in any language.</p>
+      <h2 id="words-title"></h2>
+      <ul id="word-list"></ul>
+    </section>
+
+    <section role="tabpanel" id="when" aria-labelledby="tab-when" hidden>
+      <p class="note locked" hidden>Locked until your focus session ends.</p>
+      <fieldset id="rules">
+        <legend class="sr">When to block</legend>
+        <label class="mode"><input type="radio" name="mode" value="always"><span><b>Always</b>Your list is blocked all day</span></label>
+        <label class="mode"><input type="radio" name="mode" value="schedule"><span><b>On a schedule</b>Only on the days and hours you pick</span></label>
+        <div id="schedule" hidden>
+          <div id="days"></div>
+          <div id="times">
+            <label>From <input type="time" id="from" required></label>
+            <label>To <input type="time" id="to" required></label>
+          </div>
+        </div>
+        <label class="mode"><input type="radio" name="mode" value="off"><span><b>Only in focus sessions</b>Everything is open the rest of the time</span></label>
+      </fieldset>
+    </section>
+
+    <section role="tabpanel" id="stats" aria-labelledby="tab-stats" hidden>
+      <dl id="totals"></dl>
+      <h2>Focus this week</h2>
+      <div id="week"></div>
+      <h2>Most tempting this week</h2>
+      <ul id="tempting"></ul>
+    </section>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
